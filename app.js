@@ -233,3 +233,21 @@ async function searchUsers() {
     }
 
 }
+
+
+
+
+
+
+
+
+
+//-----logout-------------------
+
+function logout(){
+
+    sessionStorage.clear();
+    document.getElementById("dashboardSection").style.display = "none";
+    document.getElementById("authSection").style.display = "block";
+    showLogin();
+}
