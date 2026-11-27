@@ -1,0 +1,51 @@
+/*--------Login form-----------------------*/
+
+body {
+    background-color: #e2e8f0;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: white;
+    width: 350px;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+h2,h3,p {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+
+}
+
+button:hover {
+    background-color: lightskyblue;
+    transform: translateY(-2px);
+
+}
+
+
+hr {
+    margin: 25px 0;
+
+}
