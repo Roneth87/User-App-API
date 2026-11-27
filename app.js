@@ -66,3 +66,86 @@ function showLogin() {
     document.getElementById("registerForm").style.display = "none";
     document.getElementById("loginForm").style.display = "block";
 }
+
+
+
+
+
+
+//---login----------
+
+async function login() {
+
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    if (email === "" || password === "") {
+        alert("Enter Email and Password");
+        return;
+
+    }
+
+    try {
+        let data = await apiRequest("/login", "POST", {
+
+            emailId: email,
+            password: password
+
+        });
+
+        let result = data.data || data;
+        let token = result.accessToken || result.token || result.jwtToken;
+
+        if (!token) {
+            throw new Error("Access Token not found");
+
+        }
+
+        sessionStorage.setItem("accessToken", token);
+        sessionStorage.setItem("refreshToken", result.refreshToken || "");
+        showDashboard();
+
+    }
+
+    catch (error) {
+        alert(error.message);
+
+    }
+
+}
+
+
+//-----------------register--------
+
+async function register() {
+
+    let name = document.getElementById("registerName").value;
+    let email = document.getElementById("registerEmail").value;
+    let password = document.getElementById("registerPassword").value;
+
+    if (name === "" || email === "" || password === "") {
+        alert("Fill all Details");
+        return;
+
+    }
+
+    let registerData = {
+
+        fullName: name,
+        emailId: email,
+        password: password
+
+    };
+
+    try {
+        let data = await apiRequest("/CreateNewUser", "POST", registerData);
+        alert("Registration Successful");
+        showLogin();
+
+    }
+
+    catch (error) {
+        alert(error.message);
+
+    }
+}
