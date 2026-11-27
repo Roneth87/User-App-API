@@ -1,51 +1,51 @@
-//---user login form--------
-
 const API = "https://api.freeprojectapi.com/api/UserApp";
 
-async function registerUser(){
 
-    let name = document.getElementById("fullName").value;
-    let email = document.getElementById("regEmail").value;
-    let password = document.getElementById("regPassword").value;
+// Get Saved Token
 
-    let user = {
-        fullName: name,
-        mail : email,
-        password: password
-    };
+function getToken() {
 
-    let response = await fetch(API + "/CreateNewUser", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(user)
-    });
+    return sessionStorage.getItem("accessToken");
 
-    let data = await response.json();
-    console.log(data);
-    
 }
 
 
-async function loginUser() {
+// API Request Function
 
-    let email = document.getElementById("loginEmail").value;
-    let password = document.getElementById("loginPassword").value;
+async function apiRequest(url, method = "GET", body = null) {
 
-    let user = {
-        emailId: email,
-        password: password
+    let headers = {
+        "Content-Type": "application/json"
+
     };
 
-    let response = await fetch(API_URL + "/login", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(user)
-    });
+    if (getToken()) {
 
+        headers["Authorization"] = "Bearer " + getToken();
+
+    }
+
+    let options = {
+
+        method: method,
+        headers: headers
+
+    };
+
+    if (body !== null) {
+
+        options.body = JSON.stringify(body);
+
+    }
+
+    let response = await fetch(API_URL + url, options);
     let data = await response.json();
-    console.log(data);
+
+    if (!response.ok || data.result === false) {
+
+        throw new Error(data.message || "Request Failed");
+
+    }
+    return data;
+
 }
