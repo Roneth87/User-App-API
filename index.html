@@ -10,39 +10,193 @@
 
 <body>
 
-    <!-------- Login form ------------------>
+    <!-- LOGIN AND REGISTER -->
 
-    <div class="container">
+    <div class="logincontainer" id="loginSection">
 
-        <h2>User App</h2>
+        <h1>User App</h1>
 
-        <h3>Login</h3>
+        <div id="loginForm">
 
-        <input type="email" id="loginEmail" placeholder="Email">
-        <input type="password" id="loginPassword" placeholder="Password">
-        <button onclick="loginUser()">Login</button>
+            <h2>Login</h2>
 
-        <p id="message"></p>
+            <input type="email" id="loginEmail" placeholder="Email Address">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button onclick="login()">Login</button>
 
-        <hr>
+            <p>Don't have an account?
+                <a href="#" onclick="showRegister()">Register</a>
+            </p>
 
-        <p>Do you have no Account ?</p>
-
-        <h3>Register</h3>
-
-        <input type="text" id="fullName" placeholder="Enter Full Name">
-        <input type="email" id="regEmail" placeholder="Enter your Email">
-        <input type="password" id="regPassword" placeholder="Password">
-        <button onclick="registerUser()">Register</button>
+        </div>
 
 
 
+        <div id="registerForm" style="display:none;">
 
+            <h2>Create Account</h2>
 
+            <input type="text" id="registerName" placeholder="Full Name">
+            <input type="email" id="registerEmail" placeholder="Email Address">
+            <input type="password" id="registerPassword" placeholder="Password">
+            <button onclick="register()">Register</button>
+
+            <p>Already have an account?
+                <a href="#" onclick="showLogin()">Login</a>
+            </p>
+
+        </div>
 
     </div>
 
 
+    <!-- DASHBOARD -->
+
+    <div class="dashboard" id="dashboardSection" style="display:none;">
+
+        <nav>
+
+            <h2>User App</h2>
+
+            <button onclick="logout()">Logout</button>
+
+        </nav>
+
+
+        <div class="content">
+
+            <h1>Dashboard</h1>
+
+            <p>Welcome to User Management System</p>
+
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>All Users</h3>
+
+                    <button onclick="getAllUsers()">View Users</button>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Search Users</h3>
+
+                    <button onclick="showSearch()">Search Users</button>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Reset Password</h3>
+
+                    <button onclick="showReset()">Reset Password</button>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Update Password</h3>
+
+                    <button onclick="showUpdate()">Update Password</button>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Refresh Token</h3>
+
+                    <button onclick="refreshToken()">Refresh Token</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Search Users -->
+
+            <section id="searchSection" style="display:none;">
+
+                <h2>Search Users</h2>
+
+                <input type="text" id="searchText" placeholder="Search user">
+                <input type="number" id="pageNumber" value="1" placeholder="Page Number">
+                <input type="number" id="pageSize" value="5" placeholder="Page Size">
+                <button onclick="searchUsers()">Search</button>
+
+            </section>
+
+
+            <!-- Reset Password -->
+
+            <section id="resetSection" style="display:none;">
+
+                <h2>Reset Password</h2>
+
+                <input type="email" id="resetEmail" placeholder="Email Address">
+                <button onclick="sendOTP()">Send OTP</button>
+
+                <hr>
+
+                <input type="text" id="otp" placeholder="Enter OTP">
+                <input type="password" id="newPassword" placeholder="New Password">
+                <button onclick="verifyOTP()">Verify OTP & Reset</button>
+
+            </section>
+
+
+            <!-- Update Password -->
+
+            <section id="updateSection" style="display:none;">
+
+                <h2>Update Password</h2>
+
+                <input type="number" id="customerId" placeholder="Customer ID">
+                <input type="password" id="currentPassword" placeholder="Current Password">
+                <input type="password" id="updatedPassword" placeholder="New Password">
+                <button onclick="updatePassword()">Update Password</button>
+
+            </section>
+
+
+            <!-- Users Table -->
+
+            <section>
+
+                <h2>User Details</h2>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="userTable">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+            <p id="message"></p>
+
+        </div>
+
+    </div>
 
 
 
