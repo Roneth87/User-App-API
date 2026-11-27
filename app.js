@@ -197,3 +197,39 @@ function displayUsers(users) {
         table.innerHTML += row;
     });
 }
+
+
+//---------search user------------
+
+function showSearch() {
+
+    document.getElementById("searchSection").style.display = "block";
+    document.getElementById("resetSection").style.display = "none";
+    document.getElementById("updateSection").style.display = "none";
+
+}
+
+
+async function searchUsers() {
+
+    let searchText = document.getElementById("searchText").value;
+    let pageNumber = document.getElementById("pageNumber").value;
+    let pageSize = document.getElementById("pageSize").value;
+
+    try {
+        let url = "/searchUsers?searchText=" + encodeURIComponent(searchText)
+            + "&pageNumber=" + pageNumber
+            + "&pageSize=" + pageSize;
+
+        let data = await apiRequest(url);
+        let users = data.data || [];
+        displayUsers(Array.isArray(users) ? users : []);
+
+    }
+
+    catch (error) {
+        alert(error.message);
+
+    }
+
+}
