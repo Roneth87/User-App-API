@@ -174,3 +174,26 @@ async function getAllUsers() {
         alert(error.message);
     }
 }
+
+
+//-----------display users--------
+
+function displayUsers(users) {
+
+    let table = document.getElementById("userTable");
+    table.innerHTML = "";
+
+    users.forEach(function(user) {
+        let row = `
+
+            <tr>
+
+                <td>${user.customerId || user.id || ""}</td>
+                <td>${user.fullName || user.name || ""}</td>
+                <td>${user.emailId || user.email || ""}</td>
+
+            </tr>
+        `;
+        table.innerHTML += row;
+    });
+}
