@@ -149,3 +149,28 @@ async function register() {
 
     }
 }
+
+
+
+//-------------Dashboard----------------
+
+function showDashboard() {
+    document.getElementById("loginSection").style.display = "none";
+    document.getElementById("dashboardSection").style.display = "block";
+    getAllUsers();
+}
+
+//----get all users------
+
+async function getAllUsers() {
+
+    try {
+        let data = await apiRequest("/GetAllUsers");
+        let users = data.data || [];
+        displayUsers(users);
+    }
+
+    catch (error) {
+        alert(error.message);
+    }
+}
