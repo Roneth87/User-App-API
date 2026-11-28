@@ -166,8 +166,10 @@ async function getAllUsers() {
 
     try {
         let data = await apiRequest("/GetAllUsers");
-        let users = data.data || [];
-        displayUsers(users);
+        console.log("Users response:", data);
+
+        let users = data.data || data;
+        displayUsers(Array.isArray(users) ? users : []);
     }
 
     catch (error) {
