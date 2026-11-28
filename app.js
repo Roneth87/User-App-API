@@ -1,4 +1,5 @@
-const API_URL = "https://api.freeprojectapi.com/api/UserApp";
+const API_URL = "https://jsonplaceholder.typicode.com/users";
+//https://api.freeprojectapi.com/api/UserApp
 
 
 // Get Saved Token
