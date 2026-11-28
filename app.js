@@ -1,4 +1,4 @@
-const API = "https://api.freeprojectapi.com/api/UserApp";
+const API_URL = "https://api.freeprojectapi.com/api/UserApp";
 
 
 // Get Saved Token
@@ -236,9 +236,146 @@ async function searchUsers() {
 
 
 
+//Password Reset
+
+function showReset() {
+
+    document.getElementById("resetSection").style.display = "block";
+    document.getElementById("searchSection").style.display = "none";
+    document.getElementById("updateSection").style.display = "none";
+}
+
+
+async function sendOTP() {
+
+    let email = document.getElementById("resetEmail").value;
+
+    if (email === "") {
+        alert("Enter Email");
+        return;
+    }
+
+    try {
+        let data = await apiRequest(
+            "/send-reset-otp?emailId=" + encodeURIComponent(email),
+            "POST"
+
+        );
+        alert(data.message || "OTP Request Sent");
+    }
+
+    catch (error) {
+        alert(error.message);
+    }
+}
+
+
+async function verifyOTP() {
+
+    let email = document.getElementById("resetEmail").value;
+    let otp = document.getElementById("otp").value;
+    let password = document.getElementById("newPassword").value;
+
+    if (email === "" || otp === "" || password === "") {
+        alert("Fill all fields");
+        return;
+
+    }
+    alert("Verify OTP API Request Body must match Swagger Schema");
+}
 
 
 
+
+//Update Password
+
+
+function showUpdate() {
+
+    document.getElementById("updateSection").style.display = "block";
+    document.getElementById("searchSection").style.display = "none";
+    document.getElementById("resetSection").style.display = "none";
+
+}
+
+
+async function updatePassword() {
+
+    let customerId = document.getElementById("customerId").value;
+
+    if (customerId === "") {
+        alert("Enter Customer ID");
+        return;
+    }
+    alert("Update Password Request Body must match Swagger Schema");
+}
+
+
+//Refresh Token
+
+
+async function refreshToken() {
+
+    let refresh = sessionStorage.getItem("refreshToken");
+    let access = sessionStorage.getItem("accessToken");
+    let email = document.getElementById("loginEmail").value;
+
+    try {
+        let data = await apiRequestWithoutAuth("/refresh", {
+
+            emailId: email,
+            token: access,
+            refreshToken: refresh
+        });
+
+        let result = data.data || data;
+        let newToken = result.accessToken || result.token;
+
+        if (!newToken) {
+            throw new Error("New token not found");
+        }
+
+        sessionStorage.setItem("accessToken", newToken);
+
+        if (result.refreshToken) {
+            sessionStorage.setItem("refreshToken", result.refreshToken);
+
+        }
+        alert("Token Refreshed Successfully");
+
+    }
+
+    catch (error) {
+        alert(error.message);
+
+    }
+
+}
+
+
+async function apiRequestWithoutAuth(url, body) {
+
+    let response = await fetch(API_URL + url, {
+
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+
+        },
+
+        body: JSON.stringify(body)
+
+    });
+
+    let data = await response.json();
+    if (!response.ok || data.result === false) {
+        throw new Error(data.message || "Refresh Failed");
+
+    }
+
+    return data;
+
+}
 
 
 
@@ -248,6 +385,6 @@ function logout(){
 
     sessionStorage.clear();
     document.getElementById("dashboardSection").style.display = "none";
-    document.getElementById("authSection").style.display = "block";
+    document.getElementById("loginSection").style.display = "block";
     showLogin();
 }
